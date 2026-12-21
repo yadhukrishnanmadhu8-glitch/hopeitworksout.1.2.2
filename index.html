@@ -69,9 +69,9 @@ header.nav { position: sticky; top: 0; z-index: 40; padding-top: 14px; }
 .card-hero .kick i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(212, 242, 122, .2); }
 .card-hero h1 { font-size: clamp(40px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.045em; font-weight: 500; max-width: 11.5em; margin: 0 auto 22px; text-wrap: balance; }
 .card-hero .lede { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; opacity: .72; max-width: 32em; margin: 0 auto 34px; text-wrap: balance; }
+.card-hero .alt { margin-top: 22px; font-size: 14px; opacity: .7; }
+.card-hero .alt a { text-decoration: underline; text-underline-offset: 3px; }
 .card-hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.facts { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: clamp(14px, 1.6vw, 24px); font-size: 13px; opacity: .6; }
-.facts span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin-right: clamp(14px, 1.6vw, 24px); vertical-align: middle; opacity: .6; }
 .float { position: absolute; z-index: -1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .28)); }
 .float img { width: 100%; }
 .f1 { width: clamp(110px, 13vw, 210px); left: 4%; top: 10%; rotate: -10deg; }
@@ -82,8 +82,7 @@ header.nav { position: sticky; top: 0; z-index: 40; padding-top: 14px; }
 .t1 { left: 22%; top: 18%; background: var(--lime); rotate: -8deg; }
 .t2 { right: 22%; top: 24%; background: var(--peach); rotate: 6deg; }
 .t3 { right: 24%; bottom: 16%; background: var(--mint); rotate: -5deg; }
-@media (max-width: 700px) { .facts { display: none; } .card-hero h1 { margin-top: 40px; } .f1 { left: -8%; top: 3%; width: 96px; } .f2 { width: 92px; } .f3 { width: 110px; } .f4 { width: 100px; } .f2 { right: -6%; top: 2%; } .f3 { left: -4%; } .f4 { right: -6%; } .tag { display: none; } }
-
+@media (max-width: 700px) { .card-hero h1 { margin-top: 40px; } .f1 { left: -8%; top: 3%; width: 96px; } .f2 { width: 92px; } .f3 { width: 110px; } .f4 { width: 100px; } .f2 { right: -6%; top: 2%; } .f3 { left: -4%; } .f4 { right: -6%; } .tag { display: none; } }
 /* section heads */
 .sh { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; padding-bottom: clamp(48px, 6vw, 80px); }
 .eye { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 22px; }
@@ -203,6 +202,7 @@ header.nav { position: sticky; top: 0; z-index: 40; padding-top: 14px; }
 .get { padding-block: clamp(110px, 14vw, 200px); text-align: center; }
 .get h2 { font-size: clamp(48px, 7vw, 110px); line-height: .96; letter-spacing: -0.05em; font-weight: 600; }
 .get h2 em { font-style: normal; opacity: .4; }
+.get h2.word { font-size: clamp(64px, 16vw, 240px); line-height: .9; letter-spacing: -0.06em; white-space: nowrap; }
 .get .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
 .soon { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 99px; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 25%, transparent); }
 .soon small { font-size: 12px; font-weight: 600; opacity: .55; }
@@ -250,7 +250,11 @@ header.nav { position: sticky; top: 0; z-index: 40; padding-top: 14px; }
   .row .go { grid-column: 3; grid-row: 1 / 4; width: 40px; height: 40px; }
   .spots .foot { padding-inline: 4px; }
 }
-footer { padding-bottom: 16px; }
+footer { padding-bottom: clamp(16px, 2.4vw, 34px); }
+.bigword { position: relative; margin-top: clamp(90px, 11vw, 170px); isolation: isolate; }
+.bigword svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.bigword text { font: 600 200px var(--sans); letter-spacing: -0.05em; fill: var(--ink); }
+.bigword .lean { position: absolute; z-index: -1; right: 1.6%; bottom: 58%; width: clamp(52px, 6.4vw, 104px); rotate: -4deg; filter: drop-shadow(0 10px 14px rgba(19, 34, 27, .18)); }
 .fcard { background: var(--white); color: var(--ink); border-radius: 32px; box-shadow: 0 30px 60px -30px rgba(19, 34, 27, .35); padding: clamp(26px, 4vw, 50px); display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px; }
 .fcard .lg { display: flex; flex-direction: column; gap: 14px; }
 .fcard .lg .logo { font-size: 26px; }
@@ -275,10 +279,9 @@ footer { padding-bottom: 16px; }
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="./"><img src="img/logo.png" alt="" />discondude</a>
+    <a class="logo" href="./"><img src="img/logo.png" alt="" />DisconDude</a>
     <nav class="menu"><a href="#counter">At the counter</a><a href="#order">Order in</a><a href="#trust">Safety</a><a href="#spots">Spots</a><a href="mailto:support@discondude.in?subject=Partner%20with%20DisconDude">For shops</a></nav>
     <div class="end">
-      <a class="circ" href="#spots" aria-label="See spots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg></a>
       <a class="btn b-lime apk" href="#get">Download</a>
     </div>
   </div>
@@ -298,8 +301,8 @@ footer { padding-bottom: 16px; }
           <a class="btn b-white apk" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18.5h3" /></svg>Download DisconDude</a>
           <a class="btn b-ghost" href="#spots">See the spots</a>
         </div>
+        <p class="alt" id="alt">On iPhone? <a href="app/">Open DisconDude in Safari</a>, then add it to your Home Screen.</p>
       </div>
-      <div class="facts"><span>Students only, verified by college email</span><span>7 partner spots in Pala</span><span>Android now, iPhone soon</span></div>
     </div>
   </div>
 </section>
@@ -326,7 +329,7 @@ footer { padding-bottom: 16px; }
           <div class="stamp">Deal secured</div>
           <div class="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 11v3m-4-3a4 4 0 0 1 8 0v2a8 8 0 0 1-1 4M6 13v-2a6 6 0 0 1 10.5-4M8 17a10 10 0 0 0 1-4m9-2v2a12 12 0 0 1-.6 3.8" /></svg></div></div>
         <div class="c k-mint"><p>Pick a mascot for your student pass.</p>
-          <div class="pass"><div class="top">STUDENT PASS <b>discondude</b></div><div class="mid"><div class="ph"><img src="img/skate.webp" alt="" /></div><div><small>NAME</small><b>You</b><small>COLLEGE</small><b style="font-size: 15px">IIIT Kottayam</b></div></div></div></div>
+          <div class="pass"><div class="top">STUDENT PASS <b>DisconDude</b></div><div class="mid"><div class="ph"><img src="img/skate.webp" alt="" /></div><div><small>NAME</small><b>You</b><small>COLLEGE</small><b style="font-size: 15px">IIIT Kottayam</b></div></div></div></div>
       </div>
     </div>
   </div>
@@ -398,21 +401,10 @@ footer { padding-bottom: 16px; }
   </div>
 </section>
 
-<section class="get" id="get" data-tone="lime">
-  <div class="wrap">
-    <h2>Get started.<br /><em>Pay less this week.</em></h2>
-    <div class="ctas">
-      <a class="btn b-dark apk" href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18.5h3" /></svg>Download for Android</a>
-      <span class="soon">iPhone <small>Coming soon</small></span>
-    </div>
-    <p>Open the file once it downloads and let your browser install it. Sign up with your college email to get started.</p>
-  </div>
-</section>
-
 <footer data-tone="lime">
   <div class="wrap">
     <div class="fcard">
-      <div class="lg"><a class="logo" href="./"><img src="img/logo.png" alt="" />discondude</a><p>Student deals at cafes and food spots around campus.</p></div>
+      <div class="lg"><a class="logo" href="./"><img src="img/logo.png" alt="" />DisconDude</a><p>Student deals at cafes and food spots around campus.</p></div>
       <div>
         <div class="ask"><div><b>Run a spot near campus?</b><span>One QR stand, your own deal, delivery if you want it.</span></div><a class="btn b-dark" href="mailto:support@discondude.in?subject=Partner%20with%20DisconDude">Partner with us</a></div>
         <div class="cols">
@@ -423,6 +415,10 @@ footer { padding-bottom: 16px; }
       </div>
       <div class="legal"><span class="live">Live at IIIT Kottayam</span><span>© 2026 DisconDude. Made in Kerala.</span></div>
     </div>
+    <div class="bigword" id="get" aria-hidden="true">
+      <img class="lean" src="img/skate.webp" alt="" />
+      <svg viewBox="-12 -8 1024 172" preserveAspectRatio="xMidYMin meet"><text x="0" y="150" textLength="994" lengthAdjust="spacing">DisconDude</text></svg>
+    </div>
   </div>
 </footer>
 
@@ -432,7 +428,13 @@ footer { padding-bottom: 16px; }
 {
   // Where the Android app downloads from. Change this one line for a new build.
   const APK_URL = "https://expo.dev/artifacts/eas/e3JpT4VdIvfRDOUWa8I-JmKeaJp_c4ajVwTUARCaKgg.apk";
-  for (const a of document.querySelectorAll("a.apk")) a.href = APK_URL;
+  // iPhones can't install the Android file, so they get the web version of the app at /app instead.
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  for (const a of document.querySelectorAll("a.apk")) {
+    a.href = IOS ? "app/" : APK_URL;
+    if (IOS) for (const n of a.childNodes) if (n.nodeType === 3 && n.textContent.includes("Download")) n.textContent = n.textContent.replace("Download", "Open");
+  }
+  if (IOS) document.getElementById("alt").innerHTML = "Opens in Safari. Tap <b>Share</b>, then <b>Add to Home Screen</b> to keep it like an app.";
 
   // Partner spots index.
   const G = "https://www.google.com/maps/search/?api=1&query=";
